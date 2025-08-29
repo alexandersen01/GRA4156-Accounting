@@ -1,0 +1,415 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{Lecture 1}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Nickname: Nacho
+
+\textbf{Contact:} 
+
+Email: \href{mailto:ignacio.g.lopez@bi.no}{ignacio.g.lopez@bi.no} (use this for personal issues ONLY)
+
+Text: 464 10 568
+
+\href{https://www.musicadelvalledeloja.com/}{Music website}
+
+\textbf{Office hours: } A5-007: Tuesdays 10 am to 11.30 am (call him to open the door)
+
+\section{Intro accounting}
+
+Rules in accounting and bookkeeping:
+
+The balance sheet is like a picture of things in the company:
+
+Assets (LHS of the fridge)
+
+Equity, liabilities (Debt) (RHS of the fridge)
+
+The sum of the LHS must be = to the RHS: Assets = equity + liabilities
+
+\hfill
+
+An increase in an asset account is recorded as debit, and a decrease is recorded as a credit
+
+An increase in an equity account is recorded as a credit, and a decrease is recorded as a debit. The same goes for liabilites.
+
+\begin{enumerate}
+    \item Revenues increase the equity
+    \item expenses reduce the equity
+    \item dividends increase the equity, but are not bad news because the shareholders make money
+\end{enumerate}
+
+\hfill
+
+\newpage
+
+\textbf{Transaction:}
+
+\begin{enumerate}
+    \item We start a company by putting in 1M NOK from our pockets (equity)
+    
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+& \textbf{Cash} & \textbf{Shareholders' capital} \\
+\hline
+1 & 1MNOK & - 1MNOK\\
+\hline
+2 & 500k &  \\
+\hline
+3 & -200k & \\
+\hline
+5 & 250k & \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & \textbf{Debit} & \textbf{Credit} & \\
+\hline
+1 & Cash & 1MNOK &  \\
+\hline
+& Shareholders' capital &  & 1MNOK \\
+\hline
+2 & Cash & 500k & \\
+\hline
+& Bank & & 500k \\
+\hline 
+3 & Inventory & 200k & \\
+\hline
+& cash & & 200k \\
+\hline
+\end{tabular}
+\end{table}
+
+    \item we borrow 500k from a bank
+    
+    \begin{table}[h!]
+        \centering
+        \begin{tabular}{|l|c|}
+        \hline
+        & \textbf{Bank Loan}\\
+        \hline
+        2 & -500k\\
+        \hline
+        \end{tabular}
+        \end{table}
+
+\item we buy goods for 200k (cash)
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{Inventory}\\
+    \hline
+    3 & 200k\\
+    \hline
+    4 & 300k \\
+    \hline
+    6 & -250k \\
+    \hline
+    \end{tabular}
+    \end{table}
+
+\item We buy goods on account for 300k
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{account payable}\\
+    \hline
+    4 & -300k\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+\item we sell goods for 400k (250k cash, 150k on account)
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{account receivable}\\
+    \hline
+    5 & 150\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+    \begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{sales rev.}\\
+    \hline
+    5 & -400k\\
+    \hline
+    \end{tabular}
+    \end{table}
+    
+\item the value of the goods sold was 250k (need to reduce inv. by 250k, asset account, credited).
+Not accounts payable because it is not with the suppliers
+
+    \begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{cost of goods sold}\\
+    \hline
+    6 & -250k\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+\newpage
+
+\item the firm declares taxes (payable of 25k) (needs to be debited)
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{tax expense}\\
+    \hline
+    7 & 25k\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{tax payable}\\
+    \hline
+    7 & -25k\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+
+
+\item the company declares dividends of 50k
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{dividends}\\
+    \hline
+    8 & 50k\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+    \begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{dividends payable}\\
+    \hline
+    8 & -50k\\
+    \hline
+    \end{tabular}
+    \end{table}
+
+\end{enumerate}
+
+\hfill
+
+\textbf{Stuff that belongs in the income statement: }
+
+\begin{itemize}
+    \item Sales revenue 
+    \item Cost of goods sold 
+    \item Tax expense
+\end{itemize}
+
+\hfill
+
+\textbf{Stuff that belongs on the balance sheet: }
+\begin{itemize}
+    \item Cash 
+    \item shareholder's capital 
+    \item bank loan 
+    \item inventory 
+    \item accounts payable 
+    \item accounts receivable
+    \item taxes payable
+    \item dividends payable
+\end{itemize}
+
+\newpage
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{Income statement Y.1}\\
+    \hline
+    Sales rev & 400k\\
+    \hline
+    cost of goods sold & -250k \\
+    \hline 
+    tax expenses & -25k \\
+    \hline
+    \textbf{Net income} & \textbf{125k}\\ 
+    \hline
+    \end{tabular}
+    \end{table}
+
+\hfill
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{Assets Y.1}\\
+    \hline
+    Inventory & 250k\\
+    \hline
+    Accounts receivable & 150k \\
+    \hline 
+    Cash & 1.550M \\
+    \hline
+    \textbf{Total assets} & \textbf{1.95M}\\ 
+    \hline
+    \end{tabular}
+    \end{table}
+
+\hfill 
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{Equity Y.1}\\
+    \hline
+    Shareholder's capital & 1M\\
+    \hline
+    Retained earnings & 75k \\
+    \hline
+    \textbf{total earnings} & \textbf{1075000}\\
+    \hline 
+    \textbf{debt:} & \\
+    bank loan & 500k\\
+    acc. payable & 300k\\
+    tax payable & 25k\\
+    div. payable & 50k\\
+    \hline
+    \textbf{total debt} & 875k \\
+    \hline 
+    \textbf{total equity + debt} & 1950000\\
+    \hline 
+    \end{tabular}
+    \end{table}
+
+    \hfill 
+
+    \begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|}
+    \hline
+    & \textbf{Statement of changes in owners' quity Y.1}\\
+    \hline
+    Retained earnings & 0 \\
+    \hline
+    + Net income & 125k\\
+    \hline
+    - Dividends & 50k\\
+    \hline 
+    \textbf{Retained earnings end of period} & \textbf{75k} \\
+    \hline
+    \end{tabular}
+    \end{table}
+
+Retained earnings are net income - dividends
+
+ASSETS = EQUITY
+
+\newpage
+
+\section{The Annual Report}
+
+\subsection{Two types of information}
+
+\begin{itemize}
+    \item Financial information
+    \begin{itemize}
+        \item Financial statements with accompanying notes
+        \item Statements from the board of directors
+        \item Auditors report
+        \item Historical key figures
+    \end{itemize}
+    \item Narrative sections
+\end{itemize}
+
+\hfill
+
+\begin{itemize}
+    \item Narrative reports 
+    \begin{itemize}
+        \item About the company
+        \item CEO's/Chairman's letter to the shareholders 
+        \item Financial review / Management commentary
+        \item Corp. governance
+        \item Sustainability and Environmental Report
+        \item The capital market and IR 
+    \end{itemize}
+    \item Financial Information
+    \begin{itemize}
+        \item Income statement
+        \item balance sheet 
+        \item cash flow statement 
+        \item statement of changes in equity
+        \item additional explanatory notes
+        \item board of directors' report
+        \item auditor's report 
+        \item Historical key figures
+    \end{itemize}
+\end{itemize}
+
+\newpage
+
+\subsection{EU}
+
+The accounting directive
+
+\begin{itemize}
+    \item 
+\end{itemize}
+
+\section{The Financial Statements} 
+
+
+
+\end{document}
