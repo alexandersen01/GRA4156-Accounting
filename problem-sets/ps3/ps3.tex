@@ -1,0 +1,150 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{Problem set 2}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\begin{problem}{1: Equilibrium in an Endowment Economy}
+    Suppose we have two types of households: A and B. The utility maximization problem for a consumer of type $i $ is 
+    \begin{gather*}
+        \max_{C_t, C_{t + 1}}\log\left(C_t^i\right) + \beta\log\left(C_{t + 1}^i\right)\\
+        \text{s.t.}\\
+        C_t^i + \frac{C_{t + 1}^i}{1 + r_1} = Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1}
+    \end{gather*}
+    Notice that households A and B have the same utility and discount factor. The only difference is their endowments. 
+    \begin{enumerate}
+        \item Write down the Euler equation for households A and B.
+        \item Solve for the time $t $ and $t + 1 $ consumption functions for both households.
+        \item Suppose the following sequence of endowments: $\left(Y_t^A, Y_{t + 1}^A\right) = (1, 2) \text{ and } \left(Y_t^B, Y_{t + 1}^B\right) = (2, 1)$. Solve for the equilibrium interest rate.
+    \end{enumerate}
+\end{problem}
+
+\hfill 
+
+\textbf{Solution: }
+
+\begin{enumerate}
+    \item Set up the Lagrangian: 
+    \begin{gather*}
+        \mathcal{L} = f(x) + \lambda g(x) \\
+        \\
+        f(x) = \log\left(C_t^i\right) + \beta\log\left(C_{t + 1}^i\right)\\
+        \\
+        g(x) = C_t^i + \frac{C_{t + 1}^i}{1 + r_1} - Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1} = 0 \\
+        \\
+        \mathcal{L} = \log\left(C_t^i\right) + \beta\log\left(C_{t + 1}^i\right) + \lambda\left[C_t^i + \frac{C_{t + 1}^i}{1 + r_1} - Y_t^i - \frac{Y_{t + 1}^i}{1 + r_1}\right]
+    \end{gather*}
+    FOCs w.r.t. $C_t^i $ and $C_{t + 1}^i $
+    \begin{gather*}
+        \frac{\partial \mathcal{L}}{\partial C_t^i} = \frac{1}{C_t^i} + \lambda = 0 \Rightarrow \boxed{\lambda = -\frac{1}{C_{t}^i}}\\
+        \\
+        \frac{\partial \mathcal{L}}{\partial C_{t + 1}^i} = \frac{\beta}{C_{t + 1}^i} + \frac{\lambda}{1 + r_1} = 0 \Rightarrow \boxed{\lambda = -\frac{\beta(1 + r_1)}{C_{t + 1}^i}}
+    \end{gather*}
+    \newpage 
+    Set $\lambda = \lambda $:
+    \begin{gather*}
+        \boxed{\frac{1}{C_{t}^i} = \frac{\beta(1 + r_1)}{C_{t + 1}^i}}
+    \end{gather*}
+    \item First we need to solve the Euler equation for $C_{t + 1}^i $. This lets us know how much consumption grows over time: 
+    \begin{gather*}
+        \frac{1}{C_{t}^i} = \frac{\beta(1 + r_1)}{C_{t + 1}^i} \\
+        \Rightarrow \boxed{{C_{t + 1}^i} = \beta(1 + r_1)C_{t}^i}
+    \end{gather*}
+    Next up we need to insert $C_{t + 1}^i $ into the budget constraint:
+    \begin{gather*}
+        C_t^i + \frac{\left(\beta(1 + r_1)C_{t}^i\right)}{1 + r_1} - Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1} = 0 \\
+        C_t^i + \beta C_{t}^i = Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1} \\
+        C_t^i (1 + \beta) = Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1} 
+    \end{gather*}
+    Solve for $C_t^i $:
+    \begin{gather*}
+        \boxed{C_t^i = \frac{1}{1 + \beta} \left(Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1}\right)}
+    \end{gather*}
+    Do the same thing with $C_{t + 1}^i$:
+    \begin{gather*}
+        {C_{t + 1}^i} = \beta(1 + r_1)C_{t}^i \\
+        \Rightarrow \beta(1 + r_1)\frac{1}{1 + \beta} \left(Y_t^i + \frac{Y_{t + 1}^i}{1 + r_1}\right) \\
+        \boxed{{C_{t + 1}^i} = \frac{\beta}{1 + \beta} \left((1 + r_1)Y_t^i + Y_{t + 1}^i\right) }
+    \end{gather*}
+    Where $i \in \{1, 2\}$
+    \newpage 
+    \item First we need to set up the market clearing condition: 
+    \begin{gather*}
+        C_t^A + C_t^B = Y_t^A + Y_t^B
+    \end{gather*}
+    Insert values into the expression: 
+    \begin{gather*}
+        \frac{1}{1 + \beta} \left(1 + \frac{2}{1 + r_1}\right) + \frac{1}{1 + \beta} \left(2 + \frac{1}{1 + r_1}\right) = 1 + 2 \\
+        \\
+        \left(3 + \frac{3}{1 + r_1}\right) = 3(1 + \beta) \\
+        1 = \beta (1 + r_1) \\
+        1 = \beta + \beta r_1 \\ 
+        \boxed{r_1 = \frac{1}{\beta} - 1}
+    \end{gather*}
+\end{enumerate}
+
+\newpage 
+
+\begin{problem}{2. Asset Pricing}
+    Consider an economy in general equilibrium. The consumer has expected utility of the following form 
+    \begin{gather*}
+        U = u(C_t) + \beta \mathbb{E}_t[u(C_{t + 1})]
+    \end{gather*}
+    Suppose the consumer receives exogenous income $Y_t \text{ and } Y_{t + 1}$ in periods $t \text{ and } t + 1 $, respectively. The consumer can trade an asset with price $P_t $ at time $ t $ for a payoff of $X_{t + 1} $ in period $t + 1 $. The household faces two period budget constraints given by 
+    \begin{gather*}
+        C_t + P_tS_t = Y_t \\
+        C_{t + 1} = Y_{t + 1} + X_{t + 1}S_t
+    \end{gather*}
+    Assume $u(C) = \frac{C^{1 - \gamma}}{1 - \gamma} $
+    \begin{enumerate}
+        \item Compute the Euler equation for the consumer.
+        \item Consider the case of stocks that hace a payoff $X_{t + 1}$ equal to next period price plus dividends $D_{t + 1}$, hence $X_{t + 1} = P_{t + 1} + D_{t + 1}$. Determine the Euler equation in terms of the stochastic discount factor (SDF) and returns.
+        \item Consider the risk-free rate that has a price of 1 for a return $R^f $. Compute an expression for the risk-free rate in terms of consumption growth. 
+        \item Explain, what would you expect the iterest rate to be in an economic downturn.
+    \end{enumerate}
+\end{problem}
+\textbf{Solution:}
+\begin{enumerate}
+    \item First we substitute with the constraints into the objective function:
+    \begin{gather*}
+        C_t = Y_t - P_tS_t\\
+        C_{t + 1} = Y_{t + 1} + X_{t + 1}S_t\\
+        \\
+        U = u(Y_t - P_tS_t) + \beta \mathbb{E}_t[u(Y_{t + 1} + X_{t + 1}S_t)]
+    \end{gather*}
+    Grab the FOC (derive w.r.t. $S_t $) and set equal to 0
+    \begin{gather*}
+        - P_t u'(C_t) + \beta \mathbb{E}_t[X_{t + 1}u'(C_{t + 1})] = 0
+    \end{gather*}
+    Rearrange to get the Euler function: 
+    \begin{gather*}
+        P_t u'(C_t) = \beta \mathbb{E}_t[X_{t + 1}u'(C_{t + 1})]
+    \end{gather*}
+    Rearrange:
+    \begin{gather*}
+        \boxed{P_t = \beta \mathbb{E}_t\left[\frac{X_{t + 1}u'(C_{t + 1})}{u'(C_t)}\right]}
+    \end{gather*}
+\end{enumerate}
+
+
+
+
+
+\end{document}

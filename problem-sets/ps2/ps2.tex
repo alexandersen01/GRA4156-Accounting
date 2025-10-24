@@ -1,0 +1,144 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{Problem set 2}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\begin{problem}{1: Labor-Leisure}
+    Consider a household that solves the following problem 
+    \begin{gather*}
+        \max_{c, l}\frac{c^{l - \sigma}}{1 - \sigma} - \theta \frac{(1 - l)^{1 - \epsilon}}{1 - \epsilon}\\
+        \text{s.t.}\\
+        (1 + \tau_c)c \le w(1 - \tau)(1 - l)
+    \end{gather*}
+    \begin{enumerate}
+        \item Draw the household's BC. What is the slope?
+        \item Find the FOCs for the household's consumption-leisure decision. How do the effect of $\tau_c $ and $\tau $ relate to each other? Explain
+        \item Compute the optimal consumption and leisure levels $c^* \text{ and } l^* $
+        \item Suppose $\theta = 1, \tau = -\tau_c, \sigma = 2, \text{ and } \epsilon = 1 $. Compute the optimal response of the worker when wage goes up. Explain
+        \item If the household chooses $c^* \text{ and } l^* $, how much tax revenue does the government collect?
+    \end{enumerate}
+\end{problem}
+
+\textbf{Solution: }
+
+\begin{enumerate}
+    \item The BC is given by
+    \begin{gather*}
+        c = \frac{w(1 - \tau)(1 - l)}{(1 + \tau_c)}
+    \end{gather*}
+    The slope is (from the derivative of $c $ w.r.t. $l $)
+    \begin{gather*}
+        -\frac{w(1 - \tau)}{(1 + \tau_c)}
+    \end{gather*}
+    \item The Lagrangian of this is 
+    \begin{gather*}
+        \mathcal{L} = \frac{c^{l - \sigma}}{1 - \sigma} - \theta \frac{(1 - l)^{1 - \epsilon}}{1 - \epsilon} - \lambda[(1 + \tau_c)c - w(1 - \tau)(1 - l)]
+    \end{gather*}
+    FOCs are 
+    \begin{gather*}
+        \frac{\partial \mathcal{L}}{\partial c} = c^{-\sigma} - \lambda(1 + \tau_c) = 0 \\
+        \frac{\partial \mathcal{L}}{\partial l} = \theta(1 - l)^{-\epsilon} - (1 - \tau)w\lambda = 0
+    \end{gather*}
+    \newpage
+    rearranging $\lambda $s for implication: 
+    \begin{gather*}
+        \frac{c^{-\sigma}}{(1 + \tau_c)} = \lambda\\
+        \frac{\theta(1 - l)^{-\epsilon}}{(1 - \tau)w} = \lambda
+    \end{gather*}
+    results in 
+    \begin{gather*}
+        \frac{c^{-\sigma}}{(1 + \tau_c)} = \frac{\theta(1 - l)^{-\epsilon}}{(1 - \tau)w}
+    \end{gather*}
+    We notice that an increase in $\tau $ results in a decrease in $\tau_c $ and vice versa. This results in a change in the relative price $w $ and distorts the labor-consumption decision
+    \item In order to find the optimal leisure levels, we need to plug the BC into the optimality condition: 
+    \begin{gather*}
+        \frac{\frac{w(1 - \tau)(1 - l)}{(1 + \tau_c)}^{-\sigma}}{(1 + \tau_c)} = \frac{\theta(1 - l)^{-\epsilon}}{(1 - \tau)w}
+    \end{gather*}
+    solve for $l $: 
+    \begin{gather*}
+        1 - l^* = \theta^{\frac{-1}{\sigma - \epsilon}}\left(\frac{1 - \tau}{1 + \tau_c}w\right)^{\frac{1 - \sigma}{\sigma - \epsilon}}
+    \end{gather*}
+    and $c^* $:
+    \begin{gather*}
+        c^* = \frac{w(1 - \tau)(1 - l^*)}{(1 + \tau_c)}
+    \end{gather*}
+    \newpage 
+    \item To compute the optimal response of the worker when wage goes up, we must plug the BC derived in (1) into the optimality condition to get: 
+    \begin{gather*}
+        1 - l^* = \frac{1}{w}
+    \end{gather*}
+    This means that the worker will have increased leasure as wages go up, since the income effect dominates.
+    \item Government revenues are 
+    \begin{gather*}
+        G = -\tau_cc^* + \tau(1 - l^*)w
+    \end{gather*}
+\end{enumerate}
+
+\begin{problem}{2. Uncertainty}
+    Consider an individual that lives two periods. In period 1 she receives a fixed wage $w_1 $. In period 2, she receives an income $w_2^h $ with probability $p $ and a wage $w_2^l $ with probability $ 1 - p $. The household maximizes expected utility
+    \begin{gather*}
+        \mathbb{E}[u(c_1) + \beta u(c_2)]
+    \end{gather*}
+    where $c_1 $ and $c_2 $ are consumptions in period 1 and period 2 respectively, and $\beta $ is the discount factor. Assume the individuals can save an amount $s $ in period 1 at a constant rate $r $
+    \begin{enumerate}
+        \item Write down the BC for both periods 
+        \item Formulate the maximization problem of the consumer 
+        \item Derive the Euler equation for this problem 
+    \end{enumerate}
+\end{problem}
+
+\textbf{Solution: }
+
+\begin{enumerate}
+    \item For period 1 the BC is 
+    \begin{gather*}
+        c_1 + s = w_1
+    \end{gather*}
+    and for period 2, the BC is 
+    \begin{gather*}
+        c_2^h = w_2^h + (1 + r)s\\
+        c_2^l = w_2^l + (1 + r)s
+    \end{gather*}
+    (note that $s $ appears as a part of the consumption in period 1, but as a source of income in period 2)
+    \item the maximization problem is
+    \begin{gather*}
+        \max_{c, l}\left[u(c_1) + p\beta u(c_2^h) + (1 - p)\beta u(c_2^l)\right] \\
+        \text{s.t.} \\ 
+        c_1 + s = w_1 \\
+        c_2^h = w_2^h + (1 + r)s\\
+        c_2^l = w_2^l + (1 + r)s
+    \end{gather*}
+    \newpage
+    \item The household solves 
+    \begin{gather*}
+        \max_{c_1} u(c_1) + \beta \left[pu\big(w_2^h + (1 + r)s\big) + (1 - p)u\big(w_2^l + (1 + r)s\big)\right]
+    \end{gather*}
+    The FOC is 
+    \begin{gather*}
+        u'(c_1) + \beta (1 + r)\left[pu'\big(w_2^h + (1 + r)s\big) + (1 - p)u'\big(w_2^l + (1 + r)s\big)\right] = 0
+    \end{gather*}
+    implying the Euler equation
+    \begin{gather*}
+        u'(c_1) = \beta(1 + r)\left[pu'(c_2^h) + (1 - p)u'(c_2^l)\right]
+    \end{gather*}
+\end{enumerate}
+
+\end{document}

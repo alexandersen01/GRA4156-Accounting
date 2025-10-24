@@ -1,0 +1,89 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{Problem set 1}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\begin{problem}{Consumption with log utility}
+    Maxine lives in two periods. Each period, she receives an endowment of consumption goods, $E_1$ and $E_2$ for the first and second periods respectively. She does not have to work for this output. Her preferences for consumption in the two periods are given by $U = \log(C_1) + \beta \log(C_2)$, where $C_1$ and $C_2$ are consumption in periods 1 and 2, and $\beta$ is a discount factor with $0 < \beta < 1$. Assume the return on savings is $r$.
+    \begin{enumerate}
+        \item Write down Maxine's maximization problem (make sure you include her choice variables, her objective and her constraints).
+        \item Solve Maxine's optimal choice for $C_1 \text{ and } C_2 $.
+        \item Compute the effect of an increase in interest rate on $C_1, C_2 $
+        \item Compute the marginal propensity to consume for Maxine, that is the effect of an increase in current income on $C_1 $
+    \end{enumerate}
+\end{problem}
+
+\textbf{Solution:}
+
+\begin{enumerate}
+    \item Her maximization problem is given by
+    \begin{gather*}
+        \max_{C_1, C_2}\log(C_1) + \beta \log(C_2)\\
+        \text{subject to}\\
+        C_1 + \frac{C_2}{1 + r} = E_t + \frac{E_2}{1 + r} \\
+        \text{(budget constraint)}
+    \end{gather*}
+    \item Since utility is log, we know the Euler equation is 
+    \begin{gather*}
+        \frac{1}{C_1} = \beta(1 + r)\frac{1}{C_2} \\
+        \to C_2 = \beta(1 + r)C_1
+    \end{gather*}
+
+    Insert $C_2 $ into the budget constraint  
+    \begin{gather*}
+        C_1 + \frac{\beta(1 + r)C_1}{1 + r} = E_1 + \frac{E_2}{1 + r}\\
+        \to C_1 + \beta C_1 = E_1 + \frac{E_2}{1 + r} \\
+        \to C_1(1 + \beta) = E_1 + \frac{E_2}{1 + r}
+    \end{gather*}
+
+    Isolate $C_1 $:
+    \begin{gather*}
+        \boxed{C_1 = \frac{1}{1 + \beta} \left[E_1 + \frac{E_2}{1 + r}\right] }
+    \end{gather*}
+    Insert $C_1 $ into $ C_2 $:
+    \begin{gather*}
+        C_2 = \beta(1 + r)C_1 \\ 
+        \to \beta(1 + r)\frac{1}{1 + \beta} \left[E_1 + \frac{E_2}{1 + r}\right] \\
+        \to \beta\frac{1}{1 + \beta} \left[(1 + r)E_1 + E_2\right] \\
+        \boxed{C_2 =  \frac{\beta}{1 + \beta} \left[(1 + r)E_1 + E_2\right] }
+    \end{gather*}
+    \item In order to compute the effect of an increase in interest rate on $C_1, C_2 $, we must find their derivatives w.r.t. $r $. 
+    
+    \begin{gather*}
+        \frac{\partial C_1}{\partial r} = \frac{1}{1 + \beta} \frac{\partial}{\partial r}\left[\frac{E_2}{1 + r}\right]\\
+        \\
+        \frac{\partial C_1}{\partial r} = \frac{1}{1 + \beta} \frac{\partial}{\partial r}E_2(r + 1)^{-1} \\
+        \\ 
+        \boxed{\frac{\partial C_1}{\partial r} = -\frac{E_2}{1 + \beta} (r + 1)^{-2} < 0}
+    \end{gather*}
+    and 
+    \begin{gather*}
+        \boxed{\frac{\partial C_2}{\partial r} = \frac{\beta}{1 + \beta} E_1 > 0}
+    \end{gather*}
+
+    \item The MCP is computed by deriving $C_1 $ w.r.t. $E_1 $:
+    \begin{gather*}
+        \boxed{\frac{\partial C_1}{\partial E_1} = \frac{1}{1 + \beta} < 1}
+    \end{gather*}
+\end{enumerate}
+
+
+\end{document}

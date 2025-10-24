@@ -1,0 +1,296 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{Consumption}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Facts on Consumption and Savings}
+
+\subsection{The Keynesian View of Consumption}
+
+Keynes made the following observation: 
+
+\textit{The fundamental psychological law, upon which we are entitled to depend with grad confidence both a priori from our knowledge of human nature and from the detailed facts of experience, is that men are disposed of, as as rule, and on the average, to increase their consumption as their income increases but not by as much as the increase in the income.}
+
+In other words, Keynes thought there exists a function that relates consumption $C $ to income $Y $ as 
+\begin{gather*}
+    C = c(Y)
+\end{gather*}
+
+Keynes postulated that the marginal propensity to consume (MPC) is less than one, i.e.
+\begin{gather*}
+    c'(Y) < 1
+\end{gather*}
+
+When MPC $< $1, then as income increases, consumption rises less than proportional.
+
+In terms of elasticity: 
+\begin{gather*}
+    \frac{c'(Y)Y}{c(Y)} = \frac{\partial \log\big(c(y)\big)}{\partial\log(Y)}
+\end{gather*}
+which implies that if income increases by 1\%, then consumption rises by less than 1\%. 
+
+\subsection{Testing the Keynesian Consumption Function}
+
+One way to test is to measure consumption data and check if as you increase household income, consumption increases by less than proportional $(<1x)$
+
+\begin{center}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\linewidth]{image.png}
+    \end{figure}
+\end{center}
+
+\newpage 
+
+\subsection{Aggregate Data on Consumption}
+
+Using national account data we don't see smoothing 
+
+\begin{center}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\linewidth]{image2.png}
+    \end{figure}
+\end{center}
+
+It does not seem to be the case that countries consume a lower fraction of their income as they grow rich
+
+\newpage
+
+\section{Two Periods Model of Consumption}
+\begin{itemize}
+    \item Suppose a consumer receives income in period $1, y_1 $, and in period $2, y_2 $
+    \item The individual decides consumption in period 1 following preferences
+    \begin{gather*}
+        U(c_1, c_2) = u(c_1) + \beta u(c_2)
+    \end{gather*}
+    where $\beta $ is a parameter that represents impatience, and $c_1, c_2 $ are consumption levels in periods 1 and 2 respectively. 
+    \item Savings in the first period is defined by 
+    \begin{gather*}
+        a = y_1 - c_1
+    \end{gather*}
+    \item Consumption in period 2 becomes 
+    \begin{gather*}
+        c_2 = y_2 + (1 + r)a
+    \end{gather*}
+    where $r $ is the interest rate on savings 
+    \item replacing saving in our last equation we obtain
+    \begin{gather*}
+        c_1 + \frac{c_2}{1 + r} = y_1 + \frac{y_2}{1 + r}
+    \end{gather*}
+    \item we call this equation the \textbf{inter-temporal budget constraint} of the consumer. 
+    \item $\frac{1}{1 + r}$ is the relative price of period-2 good in terms of period-1 good 
+    \item if you sell one unit of period-1 good to the market, it costs you $(1 + r)$ period-2 goods. 
+    \item high $r $ means the market is willing to providen a lot of period-2 goods in exchange for period-1 goods. 
+    \item $y_1 + \frac{y_2}{1 + r}$ is the total income, where we have added them up using market prices. it is called the present value of income 
+    \item the idea of a present value is to express future quantities in terms of the amount of the present goods that are equivalent to the relevant market prices 
+    \item The term $a $ represents savings. Savings can be positive, $a > 0 $ (asset acucumulation), or negative, $a < 0 $ (debt), due to borrowing
+    \item the household solves
+    \begin{gather*}
+        \max_{c_1, c_2}u(c_1) + \beta u(c_2)\\
+        \text{s.t.}\\
+        c_1 + \frac{1}{1 + r}c_2 \le y_1 + \frac{1}{q + r}y_2 
+    \end{gather*}
+    \item to solve this maximization problem we set up a Lagrangian: 
+    \begin{gather*}
+        \mathcal{L}(c_1, c_2, \lambda) = u(c_1) + \beta u(c_2) - \lambda \left[c_1 + \frac{1}{1 + r}c_2 - y_1 - \frac{1}{1 + r}y_2 \right]
+    \end{gather*}
+    where $\lambda $ is the Lagrange multiplier of the budget constraint.
+\end{itemize}
+
+\newpage
+
+\subsection{Optimality Condition}
+
+\begin{itemize}
+    \item Recall the Lagrangian
+    \begin{gather*}
+        \mathcal{L}(c_1, c_2, \lambda) = u(c_1) + \beta u(c_2) - \lambda \left[c_1 + \frac{1}{1 + r}c_2 - y_1 - \frac{1}{1 + r}y_2 \right]
+    \end{gather*}
+    \item The first order conditions (FOC) are 
+    \begin{gather*}
+        u'(c_1) - \lambda = 0 \\
+        \beta u' (c_2) - \lambda \frac{1}{1 + r} = 0
+    \end{gather*}
+    \item combining the two FOCs we obtain 
+    \begin{gather*}
+        u'(c_1) = \beta(1 + r)u'(c_2)
+    \end{gather*}
+\end{itemize}
+
+\subsection{The Euler Equation}
+
+\begin{itemize}
+    \item Recall the Euler equation 
+    \begin{gather*}
+        u'(c_1) = \beta(1 + r)u'(c_2)
+    \end{gather*}
+    \item it describes how households trade the present against the future 
+    \item LHS: if a household consumes one unit, it obtains today a marginal utility of $u'(c_1)$
+    \item RHS: If it saves, it obtains $(1 + r)$ units of wealth tomorrow, which gives marginal utility $u'(c_2)$ tomorrow that is discounted at rate $\beta $
+    \item At the margin, the household must be indifferent between allocating the last unit of wealth between these two alternatives, so the Euler equation must hold. 
+\end{itemize}
+
+\newpage
+\section{Income and Substitution Effects}
+
+\subsection{Optimal Consumption: Graphical analysis}
+
+\begin{itemize}
+    \item Optimality condition: where the slope of the indifference curve (MRS) equals the slope of the budget constraint
+    
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{image3.png}
+        \end{figure}
+    \end{center}
+
+    \item Note that the budget constraint goes through the point $(y_1, y_2)$ since the household has the option to just consume its income in each period. 
+\end{itemize}
+
+\subsection{The Effect on Interest Rates}
+
+\begin{itemize}
+    \item Substitution effect (SE): High $r $, i.e.: present goods too expensive, so lower $c_1 $ (higher savings). $SE < 0 $
+    \item Income Effect (IE): high $r $ means less permanent income, so lower $c_1 $. The sign of IE depends on borrower / saver status
+    
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{image4.png}
+        \end{figure}
+    \end{center}
+\end{itemize}
+
+\newpage 
+
+\subsection{The Effect of higher $r $: Retirement}
+
+\begin{itemize}
+    \item Net saver $(c_1 < y_1)\text{, hence }IE > 0 $
+    \item IE and SE move in opposite directions, but in the figure IE is stronger so $c_1 $ increases
+    
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.4\linewidth]{image5.png}
+        \end{figure}
+    \end{center}
+\end{itemize}
+
+\subsection{The Effect of higher $r $: Optimist}
+
+\begin{itemize}
+    \item Net borrower $(c_1 > y_1)\text{, hence } IE < 0 $
+    \item IE and SE move in the same direction, so $c_1 $ falls 
+    
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.4\linewidth]{image6.png}
+        \end{figure}
+    \end{center}
+\end{itemize}
+
+\newpage
+
+
+\section{An Example}
+
+\subsection{An Analytical Example}
+
+\begin{itemize}
+    \item Suppose preferences are described by
+    \begin{gather*}
+        u(c) = \frac{c^{1 - \sigma}}{1 - \sigma}
+    \end{gather*}
+    with marginal utility
+    \begin{gather*}
+        u'(c) = c^{-\sigma}
+    \end{gather*}
+    \item The household solves 
+    \begin{gather*}
+        \max_{c_1, c_2}\frac{c_1^{1 - \sigma}}{1 - \sigma} + \beta \frac{c_2^{1- \sigma}}{1 - \sigma}\\
+        \text{s.t.}\\
+        c_1 + \frac{1}{1 + r}c_2 \le y_1 + \frac{1}{1 + r}y_2
+    \end{gather*}
+    \item The Lagrangian
+    \begin{gather*}
+        \mathcal{L}(c_1, c_2, \lambda) = \frac{c_1^{1 - \sigma}}{1 - \sigma} + \beta \frac{c_2^{1- \sigma}}{1 - \sigma} - \lambda \left[c_1 + \frac{1}{1 + r}c_2 - y_1 - \frac{1}{1 + r}y_2 \right]
+    \end{gather*}
+    \item The FOCs are 
+    \begin{gather*}
+        c_1^{-\sigma} - \lambda = 0\\
+        \beta c_2^{-\sigma} - \lambda \frac{1}{1 + r} = 0
+    \end{gather*}
+    \item Combining the two FOCs we obtain the Euler equation
+    \begin{gather*}
+        c_1^{-\sigma} 0 \beta (1 + r)c_2^{-\sigma}
+    \end{gather*}
+    with the inter-temporal budget constraint
+    \begin{gather*}
+        c_1 + \frac{1}{1 + r}c_2 = y_1 + \frac{1}{1 + r}y_2
+    \end{gather*}
+    \item Solve for $c_2 $ in the Euler equation and substitute it into the BC to get 
+    \begin{gather*}
+        c_1 = \frac{y_1 + \frac{1}{1 + r}y_2}{1 + \beta^{1 / \sigma}(1 + r)^{\frac{1}{\sigma} - 1}}
+    \end{gather*}
+\end{itemize}
+\newpage
+\subsection{Permanent Income Hypothesis}
+
+\begin{itemize}
+    \item Optimal current consumption is 
+    \begin{gather*}
+        c_1 = \frac{y_1 + \frac{1}{1 + r}y_2}{1 + \beta^{1 / \sigma}(1 + r)^{\frac{1}{\sigma} - 1}}
+    \end{gather*}
+    \item What affects consumption is not $y_1 $ but rather permanent income $y_1 + \frac{1}{1 + r}y_2 $
+    \item What matters is average income and not any one period's income. This is known as the `permanent income hypthesis'.
+\end{itemize}
+
+\subsection{Marginal Propensity to Consume (MPC)}
+
+\begin{itemize}
+    \item Optimal current consumption is 
+    \begin{gather*}
+        c_1 = \frac{y_1 + \frac{1}{1 + r}y_2}{1 + \beta^{1 / \sigma}(1 + r)^{\frac{1}{\sigma} - 1}}
+    \end{gather*}
+    \item How much does the household's consumption increase if it finds out that its income has increased?
+    \item The answer is 
+    \begin{gather*}
+        \frac{\partial c_1}{\partial y_1} = \frac{1}{1 + \beta^{1 / \sigma}(1 + r)^{\frac{1}{\sigma} - 1}} < 1
+    \end{gather*}
+    \item The MPC is less than 1. In other words, the household will increase its consumption by less than the increase in income, as Keynes believed
+    
+    \item Suppose the household believes the change is permanent, or that $y_1 \text{ and } y_2 $ raise by the same amount $\Delta $
+    \item The response of consumption is then 
+    \begin{gather*}
+        \frac{\partial c_1}{\partial \Delta} = \frac{1 + \frac{1}{1 + r}}{1 + \beta^{1 / \sigma}(1 + r)^{\frac{1}{\sigma} - 1}}
+    \end{gather*}
+    \item MPC out of permanent income is higher than the MPC out of temporary income. 
+\end{itemize}
+
+
+\end{document}

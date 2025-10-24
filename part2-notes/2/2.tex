@@ -1,0 +1,342 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{Topics in Consumption}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{The Role of Government}
+
+\subsection{Taxes and Ricardian Equivalence}
+
+Suppose the government makes purchases of goods and services equal to $G_1 \text{ and } G_2 $ in periods 1 and 2, respectively.
+
+\begin{itemize}
+    \item To finance the spending, the government levies lump sum taxes $\tau_1 \text{ and } \tau_2 $
+    \item Government budget constraints (BCs) in both periods are 
+    \begin{gather*}
+        G_1 = B + \tau_1 \\
+        G_2 + (1 + r)B = \tau_2
+    \end{gather*}
+    where $B $ is the borrowing (if $B < 0 $ savings)
+    \item Solving the IBC: 
+    \begin{gather*}
+        G_1 + \frac{1}{1 + r}G_2 = \tau_1 + \frac{\tau_2}{1 + r}
+    \end{gather*}
+    \item The household has to pay taxes, its BC changes because it can only use after-tax income to pay for consumption. 
+    \item Now the household BC becomes 
+    \begin{gather*}
+        c_1 + \frac{1}{1 + r}c_2 = y_1 - \tau_1 + \frac{y_2 - \tau_2}{1 + r}
+    \end{gather*}
+    \item Combine the government and household BCs to get 
+    \begin{gather*}
+        \underbrace{c_1 + \frac{1}{1 + r}c_2}_{\text{PV of consumption}} = \underbrace{y_1 + \frac{y_2}{1 + r}}_{\text{PV of income}} - \underbrace{\left(G_1 + \frac{G_2}{1 + r}\right)}_{\text{PV of gov't spending}}
+    \end{gather*}
+    \item Ricardian equivalence: the timing of taxes does not matter ($\tau $'s do not show up)
+\end{itemize}
+
+\newpage 
+
+\section{Consumption-leisure Decisions}
+
+\subsection{Labor and Leisure}
+
+\begin{itemize}
+    \item A household has preference over consumption and leisure 
+    \begin{gather*}
+        U(c, l) = u(c) + v(l)
+    \end{gather*}
+    where $c $ is consumption and $ l $ is leisure. The function $u(c)$ describes how much a worker enjoys consumption and $v(l) $ describes how much a worker enjoys time for non-market activities (leisure).
+    \item A worker has a total of one unit of time, so time spent working is 
+    \begin{gather*}
+        L = 1 - l
+    \end{gather*}
+    \item A worker gets paid wage $w $. The total amount the worker can spend on consumption goods is 
+    \begin{gather*}
+        c \le w (1 - l)
+    \end{gather*}
+    \item The household solves the following maximization problem: 
+    \begin{gather}
+        \max_{c, l}u(c) + v(l)\\
+        \text{subject to} \notag\\
+        c \le w(1 - l)
+    \end{gather}
+    \item The Lagrangian for this problem is 
+    \begin{gather*}
+        \mathcal{L} = u(c) + v(l) - \lambda[c - w(1 - l)]
+    \end{gather*}
+    \item FOCs are 
+    \begin{gather*}
+        u'(c) - \lambda = 0 \\ 
+        v'(l) -\lambda w = 0
+    \end{gather*}
+    which implies 
+    \begin{gather*}
+        \frac{v'(l)}{u'(c)} = w
+    \end{gather*}
+    \item This equation describes how the worker trades of dedicating time to market work or leisure.
+\end{itemize}
+
+\newpage
+
+\subsection{An Example}
+
+\begin{itemize}
+    \item Suppose the household solves the following problem 
+    \begin{gather}
+        \max_{c, l}\frac{c^{1 - \sigma}}{1 -\sigma}-\theta \frac{(1 - l)^{-1 - \epsilon}}{1  -\epsilon} \\
+        \text{s.t.}\notag\\
+        c \le w(1 - l)
+    \end{gather}
+    \item The FOCs imply
+    \begin{gather*}
+        \frac{\theta(1 - l)^{-\epsilon}}{c^{-\sigma}} = w
+    \end{gather*}
+    \item Using the BC, $c = (1 - l)w $, we have the FOC 
+    \begin{gather*}
+        \frac{\theta(1 - l)^{-\epsilon}}{\big(w(1 - l)\big)^{-\sigma}} = w
+    \end{gather*}
+    we solve for labor $(l) $
+    \begin{gather*}
+        (1 - l) = \theta^{-\frac{1}{(\sigma - \epsilon)}}w^{\frac{1 - \sigma}{\sigma - \epsilon}}
+    \end{gather*}
+    \item Will this worker work more or less when the wage is higher?
+    \begin{itemize}
+        \item If $\sigma < 1 $ then the exponent is positive and the worker will work more when the wage is higher, so the substitution effect dominates. 
+        \item If $\sigma > 1 $ then the income effect dominates and the worker works less when the wage is higher 
+    \end{itemize}
+\end{itemize}
+
+\subsection{Two Period Model of Consumption-leisure}
+
+\begin{itemize}
+    \item The household solves 
+    \begin{gather*}
+        \max_{c_1, l_1, c_2, l_2}u(c_1) + v(l_1) + \beta[u(c_2) + v(l_2)] \\
+        \text{s.t.} \\
+        c_1 + \frac{1}{1 + r}c_2 \le w_1(1 - l_1) + \frac{1}{1 + r}w_2(1 - l_2)
+    \end{gather*}
+    \item To solve this maximization problem we set up a Lagrangian as follows: 
+\end{itemize}
+    \begin{gather*}
+        \mathcal{L} = u(c_1) + v(l_1) + \beta [u(c_2) + v(l_2)] - \lambda \left[c_1 + \frac{1}{1 + r}c_2 - w_1(1 - l_1) - \frac{1}{1 + r}w_2(1 - l_2)\right]
+    \end{gather*}
+
+\newpage
+\subsubsection{Optimality Condition}
+
+\begin{itemize}
+    \item The FOCs are: 
+    \begin{gather*}
+        u'(c_1) - \lambda = 0 \\
+        v'(l_1) - \lambda w_1 = 0 \\
+        \beta u'(c_2) - \lambda \frac{1}{1 + r} = 0 \\
+        \beta v'(l_1) - \lambda w_2 \frac{1}{1 + r} = 0
+    \end{gather*}
+    \item Combining the two FOCs we obtain
+    \begin{gather*}
+        u'(c_1) = \beta (1 + r)u'(c_2) \\
+        \frac{v'(l_t)}{u'(c_t)} = w_t
+    \end{gather*}
+    for $t = 1, 2 $
+\end{itemize}
+
+\newpage 
+
+\section{Consumption Under Uncertainty}
+
+\begin{itemize}
+    \item How would the household's decisions change if it faces uncertainty?
+    \item We will compare two households
+    \begin{itemize}
+        \item Household A: No uncertainty, with income $y_1 $ and $y_2 $
+        \item Household B: Certain period 1 income $y_1 $. In period 2, income is $y_2 + \epsilon $ with probability $50 \% $ and $y_2 - \epsilon $ with probability $50 \% $
+    \end{itemize}
+    \item On average both households make the same lifetime income. Does this mean they are going to make the same consumption choices?
+    \item For period 1, savings is $a = y_1 - c_1 $
+    \item For period 2, it depends on the state of the world
+    \begin{gather*}
+        c_2^H = y_2 + \epsilon + (1 + r)(y_1 - c_1) \\
+        c_2^L = y_2 - \epsilon + (1 + r)(y_1 - c_1)
+    \end{gather*}
+    \item Expected utility is 
+    \begin{gather*}
+        u(c_1) + \beta \left[\frac{1}{2}u(c_2^H) + \frac{1}{2}u(c_2^L)\right]
+    \end{gather*}
+    \item Household solves 
+    \begin{gather*}
+        \max_{c_1}u(c_1) + \beta \left[\frac{1}{2}u\big(y_2 + \epsilon + (1 + r)(y_1 - c_1)\big) + \frac{1}{2}u\big(y_2 - \epsilon + (1 + r)(y_1 - c_1)\big)\right]
+    \end{gather*}
+    \item The FOC is 
+    \begin{gather*}
+        u'(c_1) + \beta (1 + r) \left[\frac{1}{2}u'\big(y_2 + \epsilon + (1 + r)(y_1 - c_1)\big) + \frac{1}{2}u'\big(y_2 - \epsilon + (1 + r)(y_1 - c_1)\big)\right] = 0
+    \end{gather*}
+    \item Implying the Euler equation
+    \begin{gather*}
+        u'(c_1) = \beta (1 + r)\left[\frac{1}{2}u'(c_2^H) + \frac{1}{2}u'(c_2^L)\right]
+    \end{gather*}
+\end{itemize}
+
+\newpage
+\subsection{Precautionary Savings}
+
+\begin{itemize}
+    \item The Euler equation with uncertainty
+    \begin{gather*}
+        u'(c_1) = \beta (1 + r)\left[\frac{1}{2}u'(c_2^H) + \frac{1}{2}u'(c_2^L)\right]
+    \end{gather*}
+    \item The difference comes from the fact that the household doesn't know what its marginal utility of consumption in period 2 is going to be. 
+    \item Savings is chosen on the basis of the expected marginal utility of period-2 consumption.
+    \item Will this uncertainty make the household save more or save less?
+    \item Answer: If $u'(c)$ (marginal utility) is a strictly convex function, then household B saves more than household A.
+    \item Proof: 
+    Assume the contrary, i.e. $c_1^B \ge c_1^A $. Then 
+    \begin{gather*}
+        u'(c_1^B) \le u'(c_1^A) \quad\text{($u'(c)$ is a decreasing function)} \\
+        \beta (1 + r)\left[\frac{1}{2}u'(c_2^H) + \frac{1}{2}u'(c_2^L)\right] \le \beta (1 + r)u'(c_2^A) \\
+        \left[\frac{1}{2}u'(c_2^H) + \frac{1}{2}u'(c_2^L)\right] \le u'(c_2^A) \\
+        \frac{1}{2}c_2^H + \frac{1}{2}c_2^L > c_2^A \\
+        y_2 + (1 + r)(y_1 - c_1^B) > y_2 + (1 + r)(y_1 - c_1^A) \\ 
+        c_1^B < c_1^A
+    \end{gather*}
+    which is a contradiction \qed
+\end{itemize}
+
+\subsection{Convex Marginal Utility and Precautionary Savings}
+
+\begin{itemize}
+    \item If $u'(c)$ is convex, then $E[u'(c)] > u'(E[c])$
+    \item A consumer will be precautionary, tilting consumption toward the future. The consumer builds a buffer stock for the future. 
+\end{itemize}
+\begin{center}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{image.png}
+    \end{figure}
+\end{center}
+
+\newpage
+
+\subsection{Random Walk Hypothesis}
+
+\begin{itemize}
+    \item Suppose utility is quadratic: $u(c) = c_t - \frac{a}{2}c_t^2 $. Then, marginal utility is linear: $u'(c) = 1 - ac_t $
+    \item The Euler equation is 
+    \begin{gather*}
+        1 - ac_t = \beta (1 + r)E[1 - ac_{t + 1}]
+    \end{gather*}
+    \item Suppose $\beta (1 + r)$, then the Euler equation simplifies to 
+    \begin{gather*}
+        c_t = E[c_{t + 1}]
+    \end{gather*}
+    \item A process that satisfies this equation is the random walk 
+    \begin{gather*}
+        c_{t + 1} = c_t + \epsilon
+    \end{gather*}
+    where $\epsilon \sim \mathcal{N}(0, 1) $
+    \item No information known to the consumer when the consumption choice $c_t $ was made can have any predictive power for how consumption will change between period $t $ and $t + 1 $
+\end{itemize}
+
+\newpage 
+
+\section{Many Periods Consumption-savings Decisions}
+
+\subsection{Extension to Many Periods}
+
+\begin{itemize}
+    \item Suppose there are $T $ periods.
+    \item The household preference is now 
+    \begin{gather*}
+        \sum_{t = 0}^{T}\beta^t u(c_t)
+    \end{gather*}
+    \item Let $a_t $ be the savings at time $t $. The household budget constraint in period $t $ becomes 
+    \begin{gather*}
+        a_{t + 1} = (1 + r)a_t + y_t - c_t
+    \end{gather*}
+    \item Notice there are $T + 1 $ budget constraints
+\end{itemize}
+\subsection{IBC With Many Periods}
+\begin{itemize}
+    \item Look at periods 0 and 1
+    \begin{gather*}
+        a_1 = y_0 - c_0 + (1 + r)a_0 \\
+        a_2 = y_1 - c_1 + (1 + r)a_1 
+    \end{gather*}
+    \item Replacing $a_1 $ from the first equation into the second, we get 
+    \begin{gather*}
+        a_2 = y_1 - c_1 + (1 + r)\big(y_0 - c_0 + (1 + r)a_0 \big) \\
+        = y_1 - c_1 + (1 + r)(y_0 - c_0) + (1 + r)^2a_0
+    \end{gather*}
+    \item Similarily, at time 2, $a_2 $ is given by 
+    \begin{gather*}
+        a_3 = y_2 - c_2 + (1 + r)a_2 \\ 
+        = y_2 - c_2 + (1 + r)\big(y_1 - c_1 + (1 + r)(y_0 - c_0) + (1 + r)^2a_0\big) \\
+        = y_2 - c_2 + (1 + r)(y_1 - c_1) + (1 + r)^2(y_0 - c_0) + (1 + r)^3a_0
+    \end{gather*}
+    \item More generally
+    \begin{gather*}
+        a_{T + 1} = \sum_{t = 0}^{T}(y_t - c_t)(1 + r)^{T - t} + (1 + r)^{T + 1}a_0
+    \end{gather*}
+    or dividing by $(1 + r)^T $
+    \begin{gather*}
+        \frac{a_{T + 1}}{(1 + r)^T} = \sum_{t = 0}^{T}(y_t - c_t)(1 + r)^{-t} + (1 + r)a_0
+    \end{gather*}
+    \item Hence, the IBC becomes 
+    \begin{gather*}
+        \frac{a_{T + 1}}{(1 + r)^T} + \sum_{t = 0}^{T}\frac{c_t}{(1 + r)^t} = \sum_{t = 0}^{T}\frac{y_t}{(1 + r)^t} + (1 + r)a_0
+    \end{gather*}
+    \item The term $(1 + r)a_0 $ is the value (including interest) of any savings that the household was born with.
+    \item When $\frac{a_{T + 1}}{(1 + r)^T} \to 0 $ we have 
+    \begin{gather*}
+        \sum_{t = 0}^{T}\frac{c_t}{(1 + r)^t} = \sum_{t = 0}^{T}\frac{y_t}{(1 + r)^t} + (1 + r)a_0
+    \end{gather*}
+\end{itemize}
+
+\newpage 
+
+\subsection{An Analytical Example}
+
+\begin{itemize}
+    \item The household solves 
+    \begin{gather}
+        \max_{c_t}\sum_{t = 0}^{T}\beta^tu(c_t) \\
+        \text{s.t.}\notag \\
+        \sum_{t = 0}^{T}\frac{c_t}{(1 + r)^t} = \sum_{t = 0}^{T}\frac{y_t}{(1 + r)^t} + (1 + r)a_0
+    \end{gather}
+    \item The Lagrangian
+    \begin{gather*}
+        \mathcal{L} = \sum_{t = 0}^{T}\beta^tu(c_t)-\lambda \left[\sum_{t = 0}^{T}\frac{c_t}{(1 + r)^t} - \sum_{t = 0}^{T}\frac{y_t}{(1 + r)^t} + (1 + r)a_0\right]
+    \end{gather*}
+    \item The FOCs are 
+    \begin{gather*}
+        \beta^tu'(c_t) - \lambda \frac{1}{(1 + r)^t} = 0 \\
+        \beta^{t + 1}u'(c_{t + 1})- \lambda \frac{1}{(1 + r)^{t + 1}} = 0
+    \end{gather*}
+    \item Combining the two FOCs, we obtain the Euler equation
+    \begin{gather*}
+        u'(c_t) = \beta ( 1 + r)u'(c_{t + 1})
+    \end{gather*}
+\end{itemize}
+
+
+
+\end{document}

@@ -1,0 +1,410 @@
+\documentclass[10pt]{article}
+
+\usepackage{parskip}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb, graphicx, multicol, array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{href-ul}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\begin{document}
+ 
+\title{General Equilibrium and Asset Pricing}
+\author{Jakob Sverre Alexandersen\\
+GRA4156 Accounting, Valuation and Financial Economics}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Consumption Theory in General Equilibrium}
+
+\begin{itemize}
+    \item Up to this point we have solved a consumption problem in partial equilibrium (PE)
+    \item In PE the consumer takes the interest rate as given $r $
+    \item In macroeconomics and finance, we solve consumption problems in General Equilibrium (GE)
+    \item In GE savings decisions affect the interest rate in the market for bonds. 
+    \item We will study an \textbf{endowment economy} which is the easiest way to study GE equilibrium.
+\end{itemize}
+
+\subsection{GE: Model Setup}
+
+\begin{itemize}
+    \item Suppose there are $L $ identical households in an economy
+    \item Denote the consumption of individual $ j $ as $C_t(j)$
+    \item The households live for two periods $t $ (present) and $t + 1 $ (future).
+    \item They have exogenous income (fixed input) $Y_t $ and $Y_{t + 1}$.
+    \item They begin without wealth and can borrow / save at an exogenous interest rate $r_t $. 
+    \item Lifetime utility for a household $j $
+    \begin{gather*}
+        U(j) = u\big(C_t(j)\big) + \beta u\big(C_{t + 1}(j)\big)
+    \end{gather*}
+    \item Households face the sequence of budget constraints 
+    \begin{gather*}
+        C_t(j) + S_t(j) \le Y_t(j) \\
+        C_{t + 1}(j) + S_{t + 1}(j) \le Y_{t + 1} + (1 + r_t)S_t(j)
+    \end{gather*}
+    \item The inter-temporal budget constraint (IBC) for household $j $ is (with $S_{t + 1}(j) = 0 $)
+    \begin{gather*}
+        C_t(j) + \frac{C_{t + 1}(j)}{1 + r_t} = Y_t(j) + \frac{Y_{t + 1}(j)}{1 + r_t}
+    \end{gather*}
+    \item The household chooses $C_t(j) \text{ and } C_{t + 1}(j) $ to maximize $U(j)$ subject to the inter-temporal BC (IBC)
+    \item The Euler equation for individual $ j $ is 
+    \begin{gather*}
+        u'\big(C_t(j)\big) = \beta(1 + r_t)u'\big(C_{t + 1}(j)\big)
+    \end{gather*}
+    \item As before, we can combine the above equations (Euler and IBC) to compute a consumption function:
+    \begin{gather*}
+        C_t(j) = C^d\big(Y_t(j), Y_{t +1 }(j), r_t\big)
+    \end{gather*}
+    \item Consumption is increasing in $Y_t, Y_{t + 1}$ and decreasing in $r_t $
+    \item The effect of current income on consumption is less than proportional
+\end{itemize}
+\newpage 
+\subsection{GE: Competitive Equilibrium}
+
+\begin{itemize}
+    \item Though each agent takes the interest rate as given, the aggregate interest rate is endogenous (internally affected by the environment).
+    \item \textit{A competitive equilibrium is a set of prices for which all agents behave optimally nd all markets clear simultaneously}
+    \item In the market for bonds, market clearing implies 
+    \begin{gather*}
+        \sum_{j = 1}^{L}S_t(j) = 0
+    \end{gather*}
+    \item Suppose the first period BC holds for all agents. Summing up over all $L $ households 
+    \begin{gather*}
+        \sum_{j = 1}^{L}C_t(j) + \sum_{j = 1}^{L}S_t(j) = \sum_{j = 1}^{L}Y_t(j)
+    \end{gather*}
+    \item Define $Y_t = \sum_{j = 1}^{L}Y_t(j) $ and $C_t = \sum_{j = 1}^{L}C_t(j)$. Imposing the market-clearing condition yields
+    \begin{gather*}
+        C_t = Y_t
+    \end{gather*}
+    \item In other words, an equilibrium is such that given exogenous income $Y_t(j), Y_{t + 1}(j)$ and given an interest rate, each consumer chooses 
+    \begin{gather*}
+        C_t(j) = C^d\big(Y_t(j), Y_{t + 1}(j), r_t\big)
+    \end{gather*}
+    and the interest rate $r_t $, must adjust so that each household sets its consumption in a way that is consistent with $Y_t = C_t $
+\end{itemize}
+
+\subsection{GE: Analysis with Identical Agents}
+
+\begin{itemize}
+    \item With identical agents, optimality implies
+    \begin{gather*}
+        C_t = C^d(Y_t, Y_{t + 1}, r_t)
+    \end{gather*}
+    \item Market clearing requires $S_t = 0$. Since all households are the same, this means that no household borrows or saves. 
+    \item In equilibrium, given $S_t = 0 $, we have 
+    \begin{gather*}
+        C_t = Y_t
+    \end{gather*}
+    \item Combining both conditions 
+    \begin{gather*}
+        Y_t = C^d(Y_t, Y_{t + 1}, r_t)
+    \end{gather*}
+\end{itemize}
+\newpage 
+
+\subsection{GE: Analysis with Different Endowment}
+
+\begin{itemize}
+    \item Suppose agents have identical log preferences, but different income $Y $s
+    \item Assume for agent 1: $Y_t(1) = 1 \text{ and } Y_{t + 1}(1) = 0 $ and the reverse for agent 2: $Y_t(2) = 0 \text{ and } Y_{t + 1}(2) = 1 $
+    \item There are $L_1 $ agents of type 1 and $L_2 $ of type 2. 
+    \item Consumption for each agent 
+    \begin{gather*}
+        C_t(j) = \frac{1}{1 + \beta}\left(Y_t(j) + \frac{Y_{t + 1}(j)}{1 + r_t}\right)
+    \end{gather*}
+    for $j = 1, 2 $
+    \item Plugging the endowment for each agent, we get the following consumption
+    \begin{gather*}
+        C_t(1) = \frac{1}{1 + \beta}\\
+        C_t(2) = \frac{1}{1 + \beta} \frac{1}{1 + r_t}
+    \end{gather*}
+    \item Market-clearing condition is that aggregate consumption equals aggregate income 
+    \begin{gather*}
+        L_1C_t(1) + L_2C_t(2) = L_1
+    \end{gather*}
+    \item Notice that the aggregate endowment is $L_1 $ because there are $L_1 $ of type 1 agents who each receive one unit of the endowment.
+    \item Consumption for each agent 
+    \begin{gather*}
+        \frac{1}{1 + \beta}\left(L_1 + \frac{L_2}{1 + r_t}\right) = L_1
+    \end{gather*}
+    \item Now, solving for $r_t $
+    \begin{gather*}
+        1 + r_t = \frac{1}{\beta} \frac{L_2}{L_1}
+    \end{gather*}
+    \item Interestingly, savings can be negative or positive in equilibrium.
+    \item Consumption for each agent is 
+    \begin{gather*}
+        C_t(1) = \frac{1}{1 + \beta}\\
+        C_t(2) = \frac{\beta}{1 + \beta}\frac{L_1}{L_2}
+    \end{gather*}
+    \item Now, compute savings as $S_t(j) = Y_t(j) - C_t(j)$ (recall that $Y_t(1) = 1 \text{ and } Y_t(2) = 0)$
+    \begin{gather*}
+        S_t(1) = 1 -\frac{1}{1 + \beta} = \frac{\beta}{1 + \beta} > 0 \\
+        S_t(2) = -\frac{\beta}{1 + \beta}\frac{L_1}{L_2} < 0
+    \end{gather*}
+    \newpage 
+    \item Notice that aggregate savings is zero in aggregate
+    \begin{gather*}
+        S_t = L_1S_t(1) + L_2S_t(2) \\
+        S_t = L_1 \frac{\beta}{1 + \beta} - L_2 \frac{\beta}{1 + \beta}\frac{L_1}{L_2} = 0
+    \end{gather*}
+    \item Agents type 1 save and type 2 agents borrow. This makes sense, as type 1 receives their income in the first period and type 2 receive all their income in period 2. 
+    \item Agents engage in inter-temporal trade. Nevertheless, these different individuals' savings do not matter for the equilibrium value of $r_t $
+\end{itemize}
+
+\section{A Model of Bond Pricing: No Uncertainty}
+
+\subsection{Bond Pricing in GE}
+
+\begin{itemize}
+    \item Now we solve for the price of a bond in GE. We assume no uncertainty.
+    \item In the economy there is one representative customer.
+    \item Also, we assume all bonds are in fixed supply, and in particular for the most part in zero net supply. 
+    \item In equilibrium the household does not hold any bond. 
+    \item Instead, bond prices (equivalently yields) adjust so that in equilibrium the household is content not borrowing or saving. 
+\end{itemize}
+
+\subsection{GE: Model Setup}
+
+\begin{itemize}
+    \item Suppose a representative household has lifetime utility
+    \begin{gather*}
+        U = u(C_t) + \beta u(C_{t + 1})
+    \end{gather*}
+    \item Households borrow / save using a discount bond with price $P_t^B $
+    \item Households face the sequence of budget constraints 
+    \begin{gather*}
+        C_t + P_t^BB_t \le Y_t \\
+        C_{t + 1} \le Y_{t + 1} + B_t
+    \end{gather*}
+    \item The inter-temporal BC is 
+    \begin{gather*}
+        C_t + P_t^BC_{t + 1} = Y_t + P_t^BY_{t + 1}
+    \end{gather*}
+    \item Household solves 
+    \begin{gather*}
+        \max_{B_t} U = u(Y_t - P_t^BB_t) + \beta u(Y_{t + 1} + B_t)
+    \end{gather*}
+    \item The FOC implies 
+    \begin{gather*}
+        P_t^B u' (C_t) = \beta u' (C_{t + 1})
+    \end{gather*}
+    \item $P_t^B u' (C_t) $ represents the marginal utility cost of holding one additional unit of the discount bond.
+    \item What is the benefit of holding an additional unit of the bond? The term $\beta u' (C_{t + 1}) $ represents the marginal utility of purchasing the bond.
+    \item We can rewrite the equation as follows:
+    \begin{gather*}
+        P_t^B = \frac{\beta u' (C_{t + 1})}{u'(C_t)}
+    \end{gather*}
+    \item The RHS is the stochastic discount factor. It is simply the inverse MRS between current and future compensation. 
+    \item To determine the price of the bond $P_t^B $ we need an equilibrium condition. 
+    \item We use $B_t = 0 $, which implies $C_t = Y_t \text{ and } C_{t + 1} = Y_{t + 1} $. 
+    \item Hence,
+    \begin{gather*}
+        P_t^B = \frac{\beta u' (Y_{t + 1})}{u'(Y_t)}
+    \end{gather*}
+    \item Equilibrium bond pricing, 
+    \begin{gather*}
+        P_t^B = \frac{\beta u' (Y_{t + 1})}{u'(Y_t)}
+    \end{gather*}
+    \item The equilibrium bond price is inversely related to the expected growth of the endowment $Y_{t + 1} / Y_t $
+    \item Since the bond yields 1 unit of income in $t + 1 $, the yield 
+    \begin{gather*}
+        P_t^B = \frac{1}{1 + r_t}
+    \end{gather*}
+    \item The equilibrium interest rate 
+    \begin{gather*}
+        1 + r_t = \frac{u'(Y_t)}{\beta u'(Y_{t + 1})}
+    \end{gather*}
+    \item Suppose $u(C) = \log(C)$, so we have the equilibrium interest rate as 
+    \begin{gather*}
+        1 + r_t = \frac{1}{\beta}\frac{Y_{t + 1}}{Y_t}
+    \end{gather*}
+    \item Other things being equal, the household would like to borrow (or reduce its savings), so as to smooth its consumption.
+    \item But in equilibrium, the household cannot borrow, so the price of the bond must fall (a fall in $P_t^B $) to induce the household to save (and not borrow)
+    \item Since we have that $P_t^B = \frac{1}{1 + r_t} $, then interest must increase.
+\end{itemize}
+
+\newpage
+
+\section{Consumption-based Asset Pricing}
+
+\subsection{The Stock Market}
+
+\begin{itemize}
+    \item In period $ t $, the representative household earns an exogenous and known income stream, $Y_t $
+    \item It can consume or purchase a share of stock in a firm $S_t $. These shares are traded at price $P_t $ in period $t $
+    \item Shares of stock held in period $t $ entitles the owner to an uncertain dividend payout $D_{t + 1} $ per share in $t + 1 $
+    \item The household BCs in period $t $ and $t + 1 $ are 
+    \begin{gather*}
+        C_t + P_tS_t = Y_t \\
+        C_{t + 1} = Y_{t + 1} + (P_{t + 1} + D_{t + 1})S_t
+    \end{gather*}
+    \item The household chooses $S_t $ to maximize the expected utility
+    \begin{gather*}
+        U = u(C_t) + \beta \mathbb{E}[u(C_{t + 1})]
+    \end{gather*}
+    subject to 
+    \begin{gather*}
+        C_t + P_tS_t = Y_T \\
+        C_{t + 1} = Y_{t + 1} + (P_{t + 1} + D_{t + 1})S_t
+    \end{gather*}
+    \item We replace the constraints into the utility function: 
+    \begin{gather*}
+        \max_{S_t}u(Y_t - P_tS_t) + \beta \mathbb{E}\big[u\big(Y_{t + 1} + (P_{t + 1} + D_{t + 1})S_t\big)\big]
+    \end{gather*}
+    \item Recall the unconstrained optimization problem 
+    \begin{gather*}
+        \max_{S_t}u(Y_t - P_tS_t) + \beta \mathbb{E}\big[u\big(Y_{t + 1} + (P_{t + 1} + D_{t + 1})S_t\big)\big]
+    \end{gather*}
+    \item The FOC gives
+    \begin{gather*}
+        P_tu'(Y_t - P_tS_t) = \beta \mathbb{E}[(P_{t + 1} + D_{t + 1})u'(C_{t + 1})]
+    \end{gather*}
+    \item As before, $P_tu'(C_t)$ is the marginal utility cost of purchasing stock. The benefit is the payout (dividend plus capital gain) evaluated at the MU of future consumption.
+    \item Rewriting the above, to solve for the stock price we get 
+    \begin{gather*}
+        P_t = \mathbb{E}\left[\beta \frac{u'(C_{t + 1})}{u'(C_t)}(P_{t + 1} + D_{t + 1})\right]
+    \end{gather*}
+    \item The price of an asset equals the expected value of the product of the cash flows $(P_{t + 1} + D_{t + 1})$ generated by the asset in question in $t + 1 $
+    \item The term $\beta \frac{u'(C_{t + 1})}{u'(C_t)} $ is known as stochastic discount factor (SDF). If we let $m_t $ represent the SDF $m_t = \beta \frac{u'(C_{t + 1})}{u'(C_t)}$, then we can write 
+    \begin{gather*}
+        P_t = \mathbb{E}[m_t(P_{t + 1} + D_{t + 1})]
+    \end{gather*}
+\end{itemize}
+\newpage 
+
+\subsection{Basic Pricing Equation}
+
+\begin{itemize}
+    \item If we define gross returns as $R^e = \frac{P_{t + 1} + D_{t + 1}}{P_t}$, we write 
+    \begin{gather*}
+        1 = \mathbb{E}[m_tR_t^e]
+    \end{gather*}
+    \item This is the central pricing formula used in finance. 
+    \item This is a general formula. Suppose the payoff is $X_{t + 1} $ and returns is $R_{t + 1}^x = \frac{1}{P_t^X}$, then the asset pricing equations are 
+    \begin{gather*}
+        1 = \mathbb{E}[m_tR_t^x]
+    \end{gather*}
+    \item For example for the bond we talked before, $R_{t + 1}^x = \frac{X_{t + 1}}{P_t^x}$
+    \item Consider the case of the risk-free rate with no uncertainty as 
+    \begin{gather*}
+        R_t^f = \frac{1}{\mathbb{E}[m_t]}
+    \end{gather*}
+    \item Recall the asset pricing equation
+    \begin{gather*}
+        1 = \mathbb{E}[m_tR_t^x]
+    \end{gather*}
+    \item Using the formula $\text{cov}(m, x) = \mathbb{E}(mx) - \mathbb{E}(m)\mathbb{E}(x)$, we have 
+    \begin{gather*}
+        1 = \mathbb{E}(m)\mathbb{E}(R^i) + \text{cov}(m, R^i)
+    \end{gather*}
+    \item Use the fact $R^f = \frac{1}{\mathbb{E}[m]}$ to get 
+    \begin{gather*}
+        \mathbb{E}(R^i) - R^f = -R^f\text{cov}(m, R^i) \\
+        = -\frac{\text{cov}(m, R^i)}{\mathbb{E}[m]}
+    \end{gather*}
+    \item Recall 
+    \begin{gather*}
+        \mathbb{E}(R^i) - R^f = -\frac{\text{cov}(m, R^i)}{\mathbb{E}[m]}
+    \end{gather*}
+    \item By definition $m = \frac{\beta u' (c_{t + 1})}{u'(c_t)}$. So $m $ is inversely related to consumption growth $c_{t + 1} / c_t $
+    \item Assets that covary positively with consumption growth, i.e., $\text{cov}(c_{t + 1} / c_t, R^i) > 0 $ or $\text{cov}(m, R^i) < 0 $, have a premium or $\mathbb{E}[R^i] > R^f $
+    \item Conversely, if assets that covary negatively with consumption growth, i.e., $\text{cov}(c_{t + 1} / c_t, R^i) < 0 $, such as insurance, they can offer even negative expected returns
+\end{itemize}
+
+\newpage 
+
+\subsection{Beta Pricing Model and CAPM}
+
+\begin{itemize}
+    \item Start with 
+    \begin{gather*}
+        \mathbb{E}[R^i] - R^f = -\frac{\text{cov}(m, R^i)}{\mathbb{E}[m]}
+    \end{gather*}
+    and rearrange to get 
+    \begin{gather*}
+        \mathbb{E}[R^i] = R^f +\frac{\text{cov}(m, R^i)}{\text{Var}(m)}\left(-\frac{\text{Var}(m)}{\mathbb{E}[m]}\right)
+    \end{gather*}
+    \item This expression can be written as 
+    \begin{gather*}
+        \mathbb{E}[R^i] = R^f + \beta_{i, m}\lambda_m
+    \end{gather*}
+    \item This is the beta pricing model. Expected returns should be proportional to $\beta_{i, m}$ in a regression between the expected return and the SDF
+    \item Consider an asset that we call `the market' that is negatively correlated with the SDF, $k = -\gamma R^k $
+    \item Then, 
+    \begin{gather*}
+        \mathbb{E}[R^k] - R^f = \gamma \frac{\text{Var}(R^k)}{\mathbb{E}[m]}
+    \end{gather*}
+    and for the risky asset $ i $
+    \begin{gather*}
+        \mathbb{E}[R^i] - R^f = \gamma \frac{\text{cov}(R^i, R^k)}{\mathbb{E}[m]}
+    \end{gather*}
+    \item Dividing one by the other, 
+    \begin{gather*}
+        \mathbb{E}[R^i] - R^f = \frac{\text{cov}(R^i, R^k)}{\text{Var}(R^k)}(\mathbb{E}[R^k] - R^f)
+    \end{gather*}
+    \item This is the Capital Asset Pricing Model (CAPM). An asset can have a very large return, but if the correlation of the return with the market is zero, the asset will pay the risk-free rate despite all that volatility 
+\end{itemize}
+
+\newpage 
+
+\subsection{Equity Premium Puzzle}
+
+\begin{itemize}
+    \item Consider the equation for the risk-free rate 
+    \begin{gather*}
+        R^f = \mathbb{E}\left[\beta \left(\frac{C_{t + 1}}{C_t}\right)^{-\gamma}\right]^{-1}
+    \end{gather*}
+    \item If Log consumption growth is normally distributed with mean $\mu $ and variance $\sigma $ such that 
+    \begin{gather*}
+        \Delta \log(C_t) = \mu + \sigma\epsilon_t
+    \end{gather*}
+    where $\epsilon $ is the standard normal
+    \item Then we have 
+    \begin{gather*}
+        R^f = \frac{1}{\beta} \mathbb{E}\left[\left(\frac{C_{t + 1}}{C_t}\right)^{-\gamma}\right]^{-1} \\
+        R^f = \frac{1}{\beta}\mathbb{E}\left[\left(\exp\left(\log\left(\frac{C_{t + 1}}{C_t}\right)\right)\right)^{-\gamma}\right]^{-1}
+    \end{gather*}
+    \item Using the fact that if $X \sim \mathcal{N}(\mu, \sigma^2)$ then, $\mathbb{E}[\exp(aX)] = \exp\left(a\mu + \frac{a^2\sigma^2}{2}\right)$, so 
+    \begin{gather*}
+        R^f = \frac{1}{\beta}\left(\exp\left(-\gamma \mu + \frac{\gamma^2\sigma^2}{2}\right)\right)^{-1}
+    \end{gather*}
+    \item Taking logs 
+    \begin{gather*}
+        \log(R^f) = \log\left(\frac{1}{\beta}\right) + \gamma\mu - \frac{\gamma^2\sigma^2}{2}
+    \end{gather*}
+    \item or 
+    \begin{gather*}
+        \log(R^f) = \log\left(\frac{1}{\beta}\right) + \gamma \mathbb{E}[\Delta \log(C_t)] - \frac{\gamma^2\text{Var}\left(\Delta\log(C_t)\right)}{2}
+    \end{gather*}
+    \item Consider again the Euler equation for an asset with return $R^i $
+    \begin{gather*}
+        1 = \mathbb{E}\left[\beta R^i\left(\frac{C_{t + 1}}{C_t}\right)^{-\gamma}\right]
+    \end{gather*}
+    \item Assuming $\Delta \log(C_{t + 1})$ and $R^i $ are jointly lognormal we have 
+    \begin{gather*}
+        \mathbb{E}[\log(R^i)] = \log\left(\frac{1}{\beta}\right) + \gamma \mathbb{E}[\Delta \log(C_t)] - \frac{\gamma^2 \text{Var}\left(\Delta\log(C_t)\right)}{2} - \frac{\text{Var}\left(\log(R^i)\right)}{2} + \gamma\text{Cov}\left(\log(R^i), \Delta \log(C_t)\right)
+    \end{gather*}
+    \item Subtracting both terms 
+    \begin{gather*}
+        \mathbb{E}[\log(R^i)] - \log(R^f) + \frac{\text{Var}\left(\log(R^i)\right)}{2} = \gamma\text{Cov}\left(\log(R^i), \Delta \log(C_t)\right)
+    \end{gather*}
+    \item \textbf{Equity Premium Puzzle}. The exess return is around $6 \% = 0.06 $. The covariance term is around $0.0024 $. This means that I need a value for the risk aversion coefficient of around 25. This is a puzzle as economists think this is an unreasonable value.
+\end{itemize}
+% \begin{center}
+%     \begin{figure}[H]
+%         \centering
+%         \includegraphics[width=0.5\linewidth]{image.png}
+%     \end{figure}
+% \end{center}
+
+\end{document}
